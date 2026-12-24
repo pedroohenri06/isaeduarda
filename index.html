@@ -3,13 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Isa Eduarda · Meu Conteúdo</title>
-<meta name="description" content="O conteúdo da Isa Eduarda que não vai pra lugar nenhum. Vem me ver de pertinho.">
-<meta property="og:title" content="Isa Eduarda 🔥">
+<title>Isa Tavares · Meu Conteúdo</title>
+<meta name="description" content="O conteúdo da Isa Tavares que não vai pra lugar nenhum. Vem me ver de pertinho.">
+<meta property="og:title" content="Isa Tavares 🔥">
 <meta property="og:description" content="O que eu não posto em lugar nenhum. Vem ver 😈">
-<meta property="og:image" content="/og.jpg">
 <meta name="theme-color" content="#fff7f5">
-<link rel="preload" as="image" type="image/avif" href="/a/isa-1080.avif" imagesrcset="/a/isa-540.avif 540w, /a/isa-810.avif 810w, /a/isa-1080.avif 1080w" imagesizes="(max-width:480px) 120vw, 576px" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="/a/anton.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/a/inter.woff2" crossorigin>
 <style>
@@ -32,11 +30,10 @@
   .wrap{max-width:480px;margin:0 auto;position:relative;min-height:100svh;padding-bottom:40px}
 
   /* hero */
-  .hero{position:relative;background:#e9d6cf url(data:image/webp;base64,UklGRh4BAABXRUJQVlA4IBIBAACwBgCdASoYACAAPu1oqU+ppaOiKA1RMB2JZgCdKMhggtwYwA6tHO+YzrOK3IqOxZ8ymSlQpFHh8HismZWfwAD+7hW2NXudg7PZ1fyWn89knvAKfnJ8ztsrSskheWqfHvIQzdONRllheyyahNjXwfgWANGJ3q0tgWDn28ZLlGci6Ffb6KTlzeB+6t+w3TJwbyVpIUdFZvFrlkF5H3kgxl7c+PHpujuXX5MR9IaqYgMmbjLJtFNIJRZibjfBUcY8cizmLNtpJGLbXQqt0eRw1xVwTue9Fohgd8+d2UrKPoPu4sLk4FlwvlWNJGtJhEhfvsM0SNeCCXZHW1dODZUjRpLLU3/oYJyyF0A6/6qLSNuokAAA) center/cover;height:72svh;min-height:520px;max-height:760px;overflow:hidden}
+  .hero{position:relative;height:200px;background:radial-gradient(120% 100% at 50% 0,#f06a5e 0,#f8b9b0 45%,var(--bg) 100%)}
   .hero picture,.slide picture,.av picture{display:block;width:100%;height:100%}
-  .hero img{width:100%;height:100%;object-fit:cover;object-position:62% 18%;display:block;animation:zoom 14s ease-out forwards}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;animation:zoom 14s ease-out forwards}
   @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,247,245,0) 45%,rgba(255,247,245,.55) 68%,var(--bg) 92%)}
   .on{position:absolute;top:18px;right:16px;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(20,12,12,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
   .on b{width:9px;height:9px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 0 rgba(46,230,107,.7);animation:pulse 1.8s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,230,107,.7)}70%{box-shadow:0 0 0 9px rgba(46,230,107,0)}100%{box-shadow:0 0 0 0 rgba(46,230,107,0)}}
@@ -45,9 +42,9 @@
     box-shadow:0 6px 18px rgba(216,50,47,.35),inset 0 0 0 2px rgba(255,255,255,.35)}
 
   /* headline */
-  .head{position:relative;z-index:3;margin-top:-170px;text-align:center;padding:0 18px}
-  .tag{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.32em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-  .tag i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);font-style:normal;font-size:12px;letter-spacing:0}
+  .head{position:relative;z-index:3;margin-top:-90px;text-align:center;padding:0 18px}
+  .tag{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.32em;color:var(--red)}
+  .tag i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:12px;letter-spacing:0}
   h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(44px,13.5vw,64px);margin-top:14px;color:var(--ink);letter-spacing:.005em}
   h1 span{color:var(--red);background:linear-gradient(180deg,#e5463f,var(--red-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
@@ -55,6 +52,7 @@
   .msg{display:flex;align-items:flex-start;gap:12px;margin:28px 18px 0;opacity:0;transform:translateY(10px);animation:in .5s .15s ease-out forwards}
   .av{flex:0 0 64px;height:64px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#f06a5e,var(--red-2));box-shadow:0 6px 16px rgba(216,50,47,.3)}
   .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff;display:block}
+  .ini{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid #fff;color:#fff;font-weight:800;font-size:20px}
   .bubble{flex:1;background:var(--card);border:1.5px solid var(--line);border-radius:22px;border-top-left-radius:8px;padding:14px 18px 16px;position:relative;box-shadow:0 8px 24px rgba(184,31,36,.07)}
   .bubble b{color:var(--red);font-weight:800;font-size:17px}
   .bubble p{margin-top:6px;font-size:18px;line-height:1.35;color:#3d2a28}
@@ -122,58 +120,34 @@
 <main class="wrap">
   <section class="hero">
     <span class="pill">🔥 +18</span>
-    <span class="on"><b></b>Online agora</span>
-    <picture>
-      <source type="image/avif" srcset="/a/isa-540.avif 540w, /a/isa-810.avif 810w, /a/isa-1080.avif 1080w" sizes="(max-width:480px) 120vw, 576px">
-      <img src="/a/isa-1080.webp" srcset="/a/isa-540.webp 540w, /a/isa-810.webp 810w, /a/isa-1080.webp 1080w" sizes="(max-width:480px) 120vw, 576px" alt="Isa Eduarda" width="1080" height="1440" fetchpriority="high">
-    </picture>
   </section>
 
   <div class="head">
-    <div class="tag"><i>♥</i>+18 · ISA EDUARDA</div>
+    <div class="tag"><i>♥</i>+18 · ISA TAVARES</div>
     <h1>O que eu não posto em lugar <span>nenhum</span></h1>
   </div>
 
   <div class="msg">
-    <div class="av"><picture><source type="image/avif" srcset="/a/avatar.avif"><img src="/a/avatar.webp" alt="" width="120" height="120" decoding="async"></picture></div>
+    <div class="av"><span class="ini">IT</span></div>
     <div class="bubble">
       <span class="fire">🔥</span>
-      <b>Isa Eduarda</b>
+      <b>Isa Tavares</b>
       <p>Vem me ver <em>de pertinho</em>, amor…<span class="typing"><s></s><s></s><s></s></span></p>
     </div>
   </div>
 
-  <a class="cta" id="cta" href="https://t.me/+R_ovIU_Yz8Q5Njdh" rel="noopener">
-    Grupo Gratuito
-  </a>
-  <p class="sub">Prévias grátis 😈</p>
-
-  <section class="peek">
-    <div class="kicker">Espia só um pouco</div>
-    <h2>Uma amostrinha</h2>
-    <div class="car" id="car">
-      <figure class="slide"><span class="emo">😈</span><picture><source type="image/avif" srcset="/a/p2-400.avif 400w, /a/p2-600.avif 600w" sizes="300px"><img src="/a/p2-600.webp" srcset="/a/p2-400.webp 400w, /a/p2-600.webp 600w" sizes="300px" alt="" width="600" height="800" fetchpriority="low" decoding="async"></picture></figure>
-      <figure class="slide"><span class="emo">😈</span><picture><source type="image/avif" srcset="/a/p4-400.avif 400w, /a/p4-600.avif 600w" sizes="300px"><img src="/a/p4-600.webp" srcset="/a/p4-400.webp 400w, /a/p4-600.webp 600w" sizes="300px" alt="" width="600" height="800" fetchpriority="low" decoding="async"></picture></figure>
-      <figure class="slide"><span class="emo">😈</span><picture><source type="image/avif" srcset="/a/p5-400.avif 400w, /a/p5-600.avif 600w" sizes="300px"><img src="/a/p5-600.webp" srcset="/a/p5-400.webp 400w, /a/p5-600.webp 600w" sizes="300px" alt="" width="600" height="800" fetchpriority="low" decoding="async"></picture></figure>
-    </div>
-    <div class="dots" id="dots"></div>
-    <p class="cap">Uma amostra do que te espera <b>lá dentro</b></p>
-  </section>
+  <div class="cta">Em breve</div>
+  <p class="sub">Prévias grátis chegando 😈</p>
 
   <section class="quote">
     <span class="qmark">“</span>
     <div class="kicker line">Só entre nós</div>
     <h2>No feed eu provoco<br>aqui eu <span>me solto</span></h2>
     <hr>
-    <p>Esquece a Isa comportada das fotos 😇 Quando a câmera é só pra você, eu mostro tudo que fica guardado, do jeitinho que você imagina. Sem pose, sem filtro e sem ninguém olhando. Aqui é <em>você e eu</em> 🔥 <em>Toca no botão</em> e vem ver até onde eu vou.</p>
+    <p>Esquece a Isa comportada 😇 Quando a câmera é só pra você, eu mostro tudo que fica guardado, do jeitinho que você imagina. Sem pose, sem filtro e sem ninguém olhando. Aqui é <em>você e eu</em> 🔥</p>
   </section>
 
-  <a class="cta cta2" href="https://t.me/+R_ovIU_Yz8Q5Njdh" rel="noopener">
-    Grupo Gratuito
-  </a>
-  <p class="sub">Prévias grátis 😈</p>
-
-  <footer><span>Conteúdo exclusivo de entretenimento</span> <em class="age">+18</em><br>© Isa Eduarda</footer>
+  <footer><span>Conteúdo exclusivo de entretenimento</span> <em class="age">+18</em><br>© Isa Tavares</footer>
 </main>
 <script>
   // corações flutuando
@@ -187,31 +161,6 @@
       h.style.animationDelay=(Math.random()*10)+'s';
       box.appendChild(h);
     }
-  })();
-
-  // carrossel automático
-  (function(){
-    var car=document.getElementById('car'); if(!car) return;
-    var slides=[].slice.call(car.querySelectorAll('.slide')), n=slides.length, cur=0, timer;
-    var dots=document.getElementById('dots');
-    slides.forEach(function(_,i){var d=document.createElement('i'); d.onclick=function(){go(i,true)}; dots.appendChild(d);});
-    function render(){
-      slides.forEach(function(s,i){
-        var off=i-cur; if(off>n/2) off-=n; if(off<-n/2) off+=n;
-        var a=Math.abs(off);
-        var x=off*58, sc=a===0?1:.84, op=a===0?1:(a===1?.55:0);
-        s.style.transform='translate(calc(-50% + '+x+'%),-50%) scale('+sc+')';
-        s.style.opacity=op; s.style.zIndex=10-a;
-        s.style.filter=a===0?'none':'saturate(.8) blur(1px)';
-      });
-      [].forEach.call(dots.children,function(d,i){d.className=i===cur?'on':''});
-    }
-    function go(i,user){cur=(i+n)%n; render(); if(user) restart();}
-    function restart(){clearInterval(timer);clearTimeout(timer); timer=setInterval(function(){go(cur+1)},2800);}
-    var x0=null;
-    car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-    car.addEventListener('touchend',function(e){if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1),true); x0=null;});
-    render(); timer=setTimeout(restart,5000);
   })();
 </script>
 </body>
