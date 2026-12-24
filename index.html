@@ -160,7 +160,6 @@
     <h2>Uma amostrinha</h2>
     <div class="car" id="car">
       <figure class="slide"><span class="emo">😈</span><picture><source type="image/avif" srcset="/a/tavares-p1-400.avif 400w, /a/tavares-p1-600.avif 600w" sizes="300px"><img src="/a/tavares-p1-600.webp" srcset="/a/tavares-p1-400.webp 400w, /a/tavares-p1-600.webp 600w" sizes="300px" alt="" width="600" height="800" loading="lazy" decoding="async"></picture></figure>
-      <figure class="slide"><span class="emo">😈</span><picture><source type="image/avif" srcset="/a/tavares-p2-400.avif 400w, /a/tavares-p2-600.avif 600w" sizes="300px"><img src="/a/tavares-p2-600.webp" srcset="/a/tavares-p2-400.webp 400w, /a/tavares-p2-600.webp 600w" sizes="300px" alt="" width="600" height="800" loading="lazy" decoding="async"></picture></figure>
     </div>
     <div class="dots" id="dots"></div>
     <p class="cap">Uma amostra do que te espera <b>lá dentro</b></p>
@@ -183,23 +182,32 @@
     var slides=[].slice.call(car.querySelectorAll('.slide')), n=slides.length, cur=0, timer;
     var dots=document.getElementById('dots');
     slides.forEach(function(_,i){var d=document.createElement('i'); d.onclick=function(){go(i,true)}; dots.appendChild(d);});
+    function place(s,off,extra){
+      var a=Math.abs(off), x=off*58*(extra||1);
+      s.style.transform='translate(calc(-50% + '+x+'%),-50%) scale('+(a===0?1:.84)+')';
+      s.style.opacity=extra?0:(a===0?1:(a===1?.55:0)); s.style.zIndex=10-a;
+      s.style.filter=a===0?'none':'saturate(.8) blur(1px)';
+    }
     function render(){
       slides.forEach(function(s,i){
-        var off=i-cur; if(off>n/2) off-=n; if(off<-n/2) off+=n;
-        var a=Math.abs(off);
-        var x=off*58, sc=a===0?1:.84, op=a===0?1:(a===1?.55:0);
-        s.style.transform='translate(calc(-50% + '+x+'%),-50%) scale('+sc+')';
-        s.style.opacity=op; s.style.zIndex=10-a;
-        s.style.filter=a===0?'none':'saturate(.8) blur(1px)';
+        var off=i-cur, old=s._off; if(off>n/2) off-=n; if(off<-n/2) off+=n;
+        s._off=off; clearTimeout(s._t);
+        if(old!==undefined && Math.abs(off-old)>1){
+          // dá a volta: some de um lado e entra pelo outro, sem cruzar por trás da foto do meio
+          place(s,old,1.5);
+          s._t=setTimeout(function(){
+            s.style.transition='none'; place(s,off,1.5); s.offsetWidth; s.style.transition=''; place(s,off);
+          },300);
+        } else place(s,off);
       });
       [].forEach.call(dots.children,function(d,i){d.className=i===cur?'on':''});
     }
     function go(i,user){cur=(i+n)%n; render(); if(user) restart();}
-    function restart(){clearInterval(timer);clearTimeout(timer); timer=setInterval(function(){go(cur+1)},2800);}
+    function restart(){clearInterval(timer); timer=setInterval(function(){go(cur+1)},3000);}
     var x0=null;
     car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-    car.addEventListener('touchend',function(e){if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1),true); x0=null;});
-    render(); timer=setTimeout(restart,5000);
+    car.addEventListener('touchend',function(e){if(x0===null||n<2)return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1),true); x0=null;});
+    render(); if(n>1) restart(); else dots.style.display='none';
   })();
 
   // corações flutuando
