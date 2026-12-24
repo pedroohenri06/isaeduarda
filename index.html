@@ -124,6 +124,7 @@
   .cta{margin-top:14px;padding:15px 20px;font-size:19px}
   .sub{margin-top:10px;font-size:14px}
   .quote{margin-top:34px}
+  .peek{margin-top:38px}
 </style>
 </head>
 <body>
@@ -154,6 +155,17 @@
   <div class="cta">Em breve</div>
   <p class="sub">Prévias grátis · novidade todo dia 😈</p>
 
+  <section class="peek">
+    <div class="kicker">Espia só um pouco</div>
+    <h2>Uma amostrinha</h2>
+    <div class="car" id="car">
+      <figure class="slide"><span class="emo">😈</span><picture><source type="image/avif" srcset="/a/tavares-p1-400.avif 400w, /a/tavares-p1-600.avif 600w" sizes="300px"><img src="/a/tavares-p1-600.webp" srcset="/a/tavares-p1-400.webp 400w, /a/tavares-p1-600.webp 600w" sizes="300px" alt="" width="600" height="800" loading="lazy" decoding="async"></picture></figure>
+      <figure class="slide"><span class="emo">😈</span><picture><source type="image/avif" srcset="/a/tavares-p2-400.avif 400w, /a/tavares-p2-600.avif 600w" sizes="300px"><img src="/a/tavares-p2-600.webp" srcset="/a/tavares-p2-400.webp 400w, /a/tavares-p2-600.webp 600w" sizes="300px" alt="" width="600" height="800" loading="lazy" decoding="async"></picture></figure>
+    </div>
+    <div class="dots" id="dots"></div>
+    <p class="cap">Uma amostra do que te espera <b>lá dentro</b></p>
+  </section>
+
   <section class="quote">
     <span class="qmark">“</span>
     <div class="kicker line">Só entre nós</div>
@@ -165,6 +177,31 @@
   <footer><span>Conteúdo exclusivo de entretenimento</span> <em class="age">+18</em><br>© Isa Tavares</footer>
 </main>
 <script>
+  // carrossel automático
+  (function(){
+    var car=document.getElementById('car'); if(!car) return;
+    var slides=[].slice.call(car.querySelectorAll('.slide')), n=slides.length, cur=0, timer;
+    var dots=document.getElementById('dots');
+    slides.forEach(function(_,i){var d=document.createElement('i'); d.onclick=function(){go(i,true)}; dots.appendChild(d);});
+    function render(){
+      slides.forEach(function(s,i){
+        var off=i-cur; if(off>n/2) off-=n; if(off<-n/2) off+=n;
+        var a=Math.abs(off);
+        var x=off*58, sc=a===0?1:.84, op=a===0?1:(a===1?.55:0);
+        s.style.transform='translate(calc(-50% + '+x+'%),-50%) scale('+sc+')';
+        s.style.opacity=op; s.style.zIndex=10-a;
+        s.style.filter=a===0?'none':'saturate(.8) blur(1px)';
+      });
+      [].forEach.call(dots.children,function(d,i){d.className=i===cur?'on':''});
+    }
+    function go(i,user){cur=(i+n)%n; render(); if(user) restart();}
+    function restart(){clearInterval(timer);clearTimeout(timer); timer=setInterval(function(){go(cur+1)},2800);}
+    var x0=null;
+    car.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    car.addEventListener('touchend',function(e){if(x0===null)return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1),true); x0=null;});
+    render(); timer=setTimeout(restart,5000);
+  })();
+
   // corações flutuando
   (function(){
     var box=document.querySelector('.hearts'); if(!box) return;
